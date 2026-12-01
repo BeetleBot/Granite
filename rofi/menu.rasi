@@ -1,0 +1,59 @@
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @fg0;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    width:            420px;
+    background-color: @bg-glass;
+    border:           1px solid;
+    border-color:     @border;
+    border-radius:    16px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing: 12px;
+}
+
+inputbar {
+    background-color: @bg1;
+    border:           1px solid;
+    border-color:     @border;
+    border-radius:    12px;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    placeholder:       "Filter...";
+    placeholder-color: @fg2;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: false;
+    spacing:      4px;
+}
+
+element {
+    padding:       9px 12px;
+    border-radius: 10px;
+}
+
+element selected {
+    background-color: @accent-soft;
+    text-color:       @accent;
+}

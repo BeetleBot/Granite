@@ -1,0 +1,13 @@
+@define-color bg0 #141518;
+@define-color bg1 #1c1e22;
+@define-color bg2 #25282e;
+@define-color bg_alpha rgba(28, 30, 34, 0.82);
+@define-color bg_glass rgba(20, 21, 24, 0.76);
+@define-color border #343840;
+@define-color fg0 #eceef2;
+@define-color fg1 #a6abb8;
+@define-color fg2 #6e7482;
+@define-color accent #b894f6;
+@define-color accent_alt #9d74e8;
+@define-color accent_fg #141518;
+@define-color accent_soft rgba(184, 148, 246, 0.16);

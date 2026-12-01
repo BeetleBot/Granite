@@ -1,0 +1,70 @@
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-size: 13px;
+}
+
+.control-center {
+  background: @bg_glass;
+  border: 1px solid @border;
+  border-radius: 16px;
+  color: @fg0;
+  padding: 12px;
+}
+
+.notification-row .notification-background {
+  padding: 4px 12px 4px 0;
+}
+
+.notification {
+  background: @bg1;
+  border: 1px solid @border;
+  border-radius: 14px;
+  color: @fg0;
+  padding: 10px 12px;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg2;
+}
+
+.widget-title {
+  color: @fg0;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.widget-title > button {
+  background: @bg2;
+  color: @fg0;
+  border: 1px solid @border;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: @accent_soft;
+  color: @accent;
+}
+
+.widget-dnd {
+  background: @bg1;
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.widget-dnd > switch:checked {
+  background: @accent;
+}
+
+.widget-mpris {
+  background: @bg1;
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+}

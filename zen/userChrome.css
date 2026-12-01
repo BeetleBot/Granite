@@ -1,0 +1,117 @@
+/* Granite Greyscale userChrome.css */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --zen-colors-primary: #e4e6eb !important;
+    --zen-primary-color: #4e5460 !important;
+    --zen-colors-secondary: #e4e6eb !important;
+    --zen-colors-tertiary: #eff0f2 !important;
+    --zen-colors-border: #cfd3dc !important;
+    --toolbarbutton-icon-fill: #1a1c20 !important;
+    --lwt-text-color: #1a1c20 !important;
+    --toolbar-field-color: #1a1c20 !important;
+    --tab-selected-textcolor: #1a1c20 !important;
+    --toolbar-field-focus-color: #1a1c20 !important;
+    --toolbar-color: #1a1c20 !important;
+    --newtab-text-primary-color: #1a1c20 !important;
+    --arrowpanel-color: #1a1c20 !important;
+    --arrowpanel-background: #f7f8fa !important;
+    --sidebar-text-color: #1a1c20 !important;
+    --lwt-sidebar-text-color: #1a1c20 !important;
+    --lwt-sidebar-background-color: #eff0f2 !important;
+    --toolbar-bgcolor: #e4e6eb !important;
+    --newtab-background-color: #f7f8fa !important;
+    --zen-themed-toolbar-bg: #eff0f2 !important;
+    --zen-main-browser-background: #eff0f2 !important;
+    --toolbox-bgcolor-inactive: #eff0f2 !important;
+  }
+
+  #permissions-granted-icon {
+    color: #eff0f2 !important;
+  }
+
+  .sidebar-placesTree,
+  #zen-workspaces-button,
+  .urlbar-background {
+    background-color: #f7f8fa !important;
+  }
+
+  #TabsToolbar {
+    background-color: #eff0f2 !important;
+  }
+
+  .content-shortcuts {
+    background-color: #f7f8fa !important;
+    border-color: #cfd3dc !important;
+  }
+
+  .urlbarView-url {
+    color: #4e5460 !important;
+  }
+
+  #zenEditBookmarkPanelFaviconContainer {
+    background: #eff0f2 !important;
+  }
+
+  #zen-media-controls-toolbar #zen-media-progress-bar::-moz-range-track {
+    background: #e4e6eb !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zen-colors-primary: #25282e !important;
+    --zen-primary-color: #a6abb8 !important;
+    --zen-colors-secondary: #25282e !important;
+    --zen-colors-tertiary: #141518 !important;
+    --zen-colors-border: #343840 !important;
+    --toolbarbutton-icon-fill: #eceef2 !important;
+    --lwt-text-color: #eceef2 !important;
+    --toolbar-field-color: #eceef2 !important;
+    --tab-selected-textcolor: #eceef2 !important;
+    --toolbar-field-focus-color: #eceef2 !important;
+    --toolbar-color: #eceef2 !important;
+    --newtab-text-primary-color: #eceef2 !important;
+    --arrowpanel-color: #eceef2 !important;
+    --arrowpanel-background: #1c1e22 !important;
+    --sidebar-text-color: #eceef2 !important;
+    --lwt-sidebar-text-color: #eceef2 !important;
+    --lwt-sidebar-background-color: #141518 !important;
+    --toolbar-bgcolor: #1c1e22 !important;
+    --newtab-background-color: #141518 !important;
+    --zen-themed-toolbar-bg: #141518 !important;
+    --zen-main-browser-background: #141518 !important;
+    --toolbox-bgcolor-inactive: #141518 !important;
+  }
+
+  #permissions-granted-icon {
+    color: #141518 !important;
+  }
+
+  .sidebar-placesTree,
+  #zen-workspaces-button,
+  .urlbar-background {
+    background-color: #1c1e22 !important;
+  }
+
+  #TabsToolbar {
+    background-color: #141518 !important;
+  }
+
+  .content-shortcuts {
+    background-color: #1c1e22 !important;
+    border-color: #343840 !important;
+  }
+
+  .urlbarView-url {
+    color: #a6abb8 !important;
+  }
+
+  #zenEditBookmarkPanelFaviconContainer {
+    background: #141518 !important;
+  }
+
+  #zen-media-controls-toolbar #zen-media-progress-bar::-moz-range-track {
+    background: #25282e !important;
+  }
+}

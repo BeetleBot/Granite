@@ -1,0 +1,4 @@
+granite/state
+rofi/wallpaper_dir
+*.bak.*
+.DS_Store

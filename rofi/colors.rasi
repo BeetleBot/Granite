@@ -1,0 +1,14 @@
+* {
+    bg0:         #141518;
+    bg1:         #1c1e22;
+    bg2:         #25282e;
+    bg-glass:    rgba(28, 30, 34, 0.82);
+    border:      #343840;
+    fg0:         #eceef2;
+    fg1:         #a6abb8;
+    fg2:         #6e7482;
+    accent:      #eceef2;
+    accent-alt:  #a6abb8;
+    accent-fg:   #141518;
+    accent-soft: rgba(236, 238, 242, 0.12);
+}

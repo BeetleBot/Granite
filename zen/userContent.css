@@ -1,0 +1,111 @@
+/* Granite Greyscale userContent.css */
+
+@media (prefers-color-scheme: light) {
+  @-moz-document url-prefix("about:") {
+    :root {
+      --in-content-page-color: #1a1c20 !important;
+      --color-accent-primary: #4e5460 !important;
+      --color-accent-primary-hover: #383d47 !important;
+      --color-accent-primary-active: #1a1c20 !important;
+      background-color: #eff0f2 !important;
+      --in-content-page-background: #eff0f2 !important;
+    }
+  }
+
+  @-moz-document url("about:newtab"), url("about:home") {
+    :root {
+      --newtab-background-color: #eff0f2 !important;
+      --newtab-background-color-secondary: #f7f8fa !important;
+      --newtab-element-hover-color: #e4e6eb !important;
+      --newtab-text-primary-color: #1a1c20 !important;
+      --newtab-wordmark-color: #1a1c20 !important;
+      --newtab-primary-action-background: #4e5460 !important;
+    }
+
+    .icon,
+    .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+      color: #1a1c20 !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:preferences") {
+    :root {
+      --zen-colors-tertiary: #eff0f2 !important;
+      --in-content-text-color: #1a1c20 !important;
+      --link-color: #4e5460 !important;
+      --link-color-hover: #1a1c20 !important;
+      --zen-colors-primary: #e4e6eb !important;
+      --in-content-box-background: #f7f8fa !important;
+      --zen-primary-color: #4e5460 !important;
+    }
+
+    groupbox, moz-card {
+      background: #f7f8fa !important;
+    }
+
+    button,
+    groupbox menulist {
+      background: #e4e6eb !important;
+      color: #1a1c20 !important;
+    }
+
+    .main-content {
+      background-color: #eff0f2 !important;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  @-moz-document url-prefix("about:") {
+    :root {
+      --in-content-page-color: #eceef2 !important;
+      --color-accent-primary: #a6abb8 !important;
+      --color-accent-primary-hover: #c5c9d3 !important;
+      --color-accent-primary-active: #eceef2 !important;
+      background-color: #141518 !important;
+      --in-content-page-background: #141518 !important;
+    }
+  }
+
+  @-moz-document url("about:newtab"), url("about:home") {
+    :root {
+      --newtab-background-color: #141518 !important;
+      --newtab-background-color-secondary: #1c1e22 !important;
+      --newtab-element-hover-color: #25282e !important;
+      --newtab-text-primary-color: #eceef2 !important;
+      --newtab-wordmark-color: #eceef2 !important;
+      --newtab-primary-action-background: #a6abb8 !important;
+    }
+
+    .icon,
+    .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+      color: #eceef2 !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:preferences") {
+    :root {
+      --zen-colors-tertiary: #141518 !important;
+      --in-content-text-color: #eceef2 !important;
+      --link-color: #a6abb8 !important;
+      --link-color-hover: #eceef2 !important;
+      --zen-colors-primary: #25282e !important;
+      --in-content-box-background: #1c1e22 !important;
+      --zen-primary-color: #a6abb8 !important;
+    }
+
+    groupbox, moz-card {
+      background: #1c1e22 !important;
+    }
+
+    button,
+    groupbox menulist {
+      background: #25282e !important;
+      color: #eceef2 !important;
+    }
+
+    .main-content {
+      background-color: #141518 !important;
+    }
+  }
+}
