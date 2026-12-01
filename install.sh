@@ -29,6 +29,7 @@ PACKAGES=(
   ttf-jetbrains-mono-nerd
   papirus-icon-theme
   breeze-gtk
+  sddm
 )
 
 AUR_PACKAGES=(
@@ -76,6 +77,12 @@ command -v gsettings >/dev/null 2>&1 && {
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
   gsettings set org.gnome.desktop.interface gtk-theme 'Breeze-Dark' || true
 }
+
+info "Installing GraniteSDDM theme..."
+sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
+sudo rm -rf /usr/share/sddm/themes/GraniteSDDM
+sudo cp -r "$GRANITE_DIR/sddm" /usr/share/sddm/themes/GraniteSDDM
+printf "[Theme]\nCurrent=GraniteSDDM\n" | sudo tee /etc/sddm.conf.d/zz-granite.conf >/dev/null
 
 ok "Granite installed and symlinked!"
 info "See README.md for manual Zen Browser setup."

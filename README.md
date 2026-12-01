@@ -13,6 +13,7 @@ A clean, monochrome **Dark Granite** Hyprland setup with borderless window shado
 - **Cava & Fastfetch** (`cava/`, `fastfetch/`) — Monochrome audio visualizer and compact text-only system info
 - **GTK** (`gtk/`) — GTK 3/4 `gtk.css` and `settings.ini` (`Breeze-Dark`)
 - **Zen Browser** (`zen/`) — Greyscaled Dark Granite `userChrome.css` and `userContent.css`
+- **SDDM** (`sddm/`) — `GraniteSDDM` Qt6 theme with round initial avatars, session picker, and power options
 
 ## Installation
 
