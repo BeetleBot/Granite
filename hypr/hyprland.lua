@@ -78,8 +78,8 @@ local accent_color = colors.accent_color
 
 hl.config({
     general = {
-        gaps_in = 8,
-        gaps_out = 14,
+        gaps_in = 15,
+        gaps_out = 20,
         border_size = 0,
         col = {
             active_border = active_border,
