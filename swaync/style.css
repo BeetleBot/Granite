@@ -18,7 +18,7 @@
 }
 
 .notification {
-  background: @bg1;
+  background: @bg_glass;
   border: 1px solid @border;
   border-radius: 14px;
   color: @fg0;

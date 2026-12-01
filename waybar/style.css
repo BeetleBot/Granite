@@ -33,11 +33,16 @@ window#waybar {
 }
 
 #workspaces button {
-  color: @fg2;
+  color: @fg1;
   padding: 2px 7px;
   margin: 0 2px;
   border-radius: 10px;
   transition: all 0.2s ease;
+}
+
+#workspaces button.empty {
+  color: @fg2;
+  opacity: 0.55;
 }
 
 #workspaces button:hover {
@@ -46,8 +51,12 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background-color: @accent_soft;
-  color: @accent;
+  background-color: @bg2;
+  color: @fg0;
+}
+
+#workspaces button.urgent {
+  color: #c98c8c;
 }
 
 #window {

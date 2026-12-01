@@ -37,8 +37,9 @@
     "on-click": "activate",
     "format-icons": {
       "active": "●",
-      "default": "○",
-      "urgent": "◈"
+      "default": "◉",
+      "empty": "○",
+      "urgent": "●"
     },
     "persistent-workspaces": {
       "*": 5

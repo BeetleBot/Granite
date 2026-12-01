@@ -1,7 +1,16 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "none"
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "bright_white"
+    },
+    "padding": {
+      "top": 0,
+      "left": 2,
+      "right": 4
+    }
   },
   "display": {
     "separator": "  ",
@@ -13,28 +22,60 @@
   "modules": [
     "title",
     {
+      "type": "custom",
+      "format": "┌─ SYSTEM ─────────────────────────"
+    },
+    {
       "type": "os",
-      "key": "os     "
+      "key": "│ 󰣇  os     "
     },
     {
       "type": "kernel",
-      "key": "kernel "
+      "key": "│ 󰌢  kernel "
     },
     {
-      "type": "wm",
-      "key": "wm     "
-    },
-    {
-      "type": "shell",
-      "key": "shell  "
-    },
-    {
-      "type": "memory",
-      "key": "memory "
+      "type": "packages",
+      "key": "│ 󰏖  pkgs   "
     },
     {
       "type": "uptime",
-      "key": "uptime "
+      "key": "│ 󰅐  uptime "
+    },
+    {
+      "type": "custom",
+      "format": "├─ HARDWARE ───────────────────────"
+    },
+    {
+      "type": "cpu",
+      "key": "│ 󰻠  cpu    "
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰍛  gpu    "
+    },
+    {
+      "type": "memory",
+      "key": "│ 󰍜  memory "
+    },
+    {
+      "type": "custom",
+      "format": "├─ SESSION ────────────────────────"
+    },
+    {
+      "type": "wm",
+      "key": "│ 󱂬  wm     "
+    },
+    {
+      "type": "terminal",
+      "key": "│ 󰆍  term   "
+    },
+    {
+      "type": "shell",
+      "key": "│ 󰞷  shell  "
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────"
     },
     "break",
     {
