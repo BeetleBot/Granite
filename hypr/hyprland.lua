@@ -6,8 +6,8 @@
 ------------------
 
 hl.monitor({
-    output   = "",
-    mode     = "preferred",
+    output   = "HDMI-A-1",
+    mode     = "1920x1080@60.00",
     position = "auto",
     scale    = "auto",
 })
@@ -33,7 +33,6 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
     hl.exec_cmd("awww-daemon & disown")
     hl.exec_cmd("vicinae server & disown")
-    hl.exec_cmd("hyprshot & disown")
     hl.exec_cmd("hypridle & disown")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("fcitx5 -d --replace")
@@ -109,13 +108,14 @@ hl.config({
     decoration = {
         rounding = 12,
         rounding_power = 2.0,
-        active_opacity = 0.70,
-        inactive_opacity = 0.82,
+        active_opacity = 0.85,
+        inactive_opacity = 0.75,
+        screen_shader = "",
 
         blur = {
             enabled = true,
-            size = 12,
-            passes = 4,
+            size = 8,
+            passes = 2,
             new_optimizations = true,
             ignore_opacity = true,
             xray = false,
@@ -193,11 +193,6 @@ hl.gesture({
     action = "workspace"
 })
 
-hl.device({
-    name = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -230,6 +225,7 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/rofi/scripts/packa
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.config/rofi/scripts/audio_switcher.sh")) -- [desc: Audio Switcher]
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/rofi/scripts/granite_keys.sh")) -- [desc: Cheat Sheet]
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/rofi/scripts/file_manager.sh")) -- [desc: File Manager Menu]
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("~/.config/rofi/scripts/ui_menu.sh")) -- [desc: UI Menu]
 
 -- Scripts
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("~/.config/granite/drive.sh")) -- [desc: Mount Drive]
@@ -262,6 +258,7 @@ hl.bind(mainMod .. " + mouse_down", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.window.cycle_next({ next = false }))
 
 -- Workspaces
+hl.bind(mainMod .. " + grave",     hl.dsp.exec_cmd("sh -c 'pgrep -f \"kitty --class scratchpad\" >/dev/null || kitty --class scratchpad & hyprctl dispatch togglespecialworkspace scratchpad'")) -- [desc: Toggle Scratchpad Terminal]
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + ALT + S",   hl.dsp.window.move({ workspace = "+0" }))
@@ -354,7 +351,7 @@ hl.window_rule({
 -- Layer rules
 local layers_to_blur = {
     { name = "rofi-blur", match = "rofi", alpha = 0.5 },
-    { name = "waybar-blur", match = "waybar", alpha = 0.5 },
+    -- { name = "waybar-blur", match = "waybar", alpha = 0.5 },
     { name = "hyprlock-blur", match = "hyprlock", alpha = 0.2 },
     { name = "swaync-notify-blur", match = "swaync-notification-window", alpha = 0.2 },
     { name = "swaync-cc-blur", match = "swaync-control-center", alpha = 0.2 },
@@ -428,5 +425,31 @@ hl.window_rule({
     float = true,
     center = true,
     size = "800 600",
+})
+
+-- Media and browsers stay opaque
+hl.window_rule({
+    name = "opaque-media",
+    match = { class = "^(zen-browser|mpv|vlc)$" },
+    opacity = "1.0 override",
+})
+
+-- Scratchpad terminal
+hl.window_rule({
+    name = "scratchpad",
+    match = { class = "^(scratchpad)$" },
+    float = true,
+    size = "75% 55%",
+    move = "12.5% 5%",
+    workspace = "special:scratchpad",
+})
+
+-- Audio control
+hl.window_rule({
+    name = "pavucontrol",
+    match = { class = "^(pavucontrol|org\\.pulseaudio\\.pavucontrol)$" },
+    float = true,
+    size = "850 550",
+    center = true,
 })
 
