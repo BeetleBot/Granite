@@ -9,7 +9,14 @@ hl.monitor({
     output   = "HDMI-A-1",
     mode     = "1920x1080@60.00",
     position = "auto",
-    scale    = "auto",
+    scale    = 1,
+})
+
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = 1,
 })
 
 
@@ -62,6 +69,7 @@ hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
+hl.env("QT_SCALE_FACTOR", "0.9")
 
 
 -----------------------
@@ -153,6 +161,10 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo = true,
+    },
+
+    xwayland = {
+        force_zero_scaling = true,
     },
 })
 
