@@ -23,6 +23,7 @@
   ],
   "modules-right": [
     "group/tray",
+    "cpu",
     "pulseaudio",
     "network",
     "battery",
@@ -157,6 +158,12 @@
   "tray": {
     "icon-size": 16,
     "spacing": 8
+  },
+
+  "cpu": {
+    "format": "<span size='large'>󰻠</span> {usage}%",
+    "interval": 3,
+    "on-click": "kitty --class htop-float -e htop"
   },
 
   "pulseaudio": {

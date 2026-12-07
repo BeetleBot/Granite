@@ -371,7 +371,15 @@ local layers_to_blur = {
 }
 
 for _, layer in ipairs(layers_to_blur) do
-    hl.layer_rule({
+    hl.window_rule({
+    name = "htop-float",
+    match = { class = "^(htop-float)$" },
+    float = true,
+    size = "820 480",
+    move = "100%-836 56",
+})
+
+hl.layer_rule({
         name = layer.name,
         match = { namespace = layer.match },
         blur = true,

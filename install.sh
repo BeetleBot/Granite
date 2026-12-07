@@ -33,11 +33,11 @@ CORE_PKGS=(
 )
 TOOL_PKGS=(
     "kitty" "thunar" "fish" "cava" "fastfetch" "fcitx5" "bluetui"
-    "wl-clipboard" "cliphist" "wtype" "jq" "grim" "slurp" "hyprpicker" "hyprshot" "libnotify"
+    "wl-clipboard" "cliphist" "wtype" "jq" "grim" "slurp" "hyprpicker" "hyprshot" "awww" "libnotify"
     "playerctl" "mpc" "mpd" "pavucontrol" "brightnessctl"
     "ttf-jetbrains-mono-nerd" "papirus-icon-theme" "breeze-gtk"
 )
-YAY_PKGS=("awww")
+YAY_PKGS=()
 DOTFILES=("hypr" "waybar" "rofi" "cava" "fastfetch" "kitty" "swaync" "swayosd" "granite")
 
 install_pacman() {
@@ -130,26 +130,33 @@ sub_separator
 info "utility arsenal..."
 for pkg in "${TOOL_PKGS[@]}"; do install_pacman "$pkg"; done
 
-echo ""
-separator
-echo -e " ${B_CYN}PHASE 3 : AUR ACCESS${RST}"
-separator
+if [ ${#YAY_PKGS[@]} -gt 0 ]; then
+    echo ""
+    separator
+    echo -e " ${B_CYN}PHASE 3 : AUR ACCESS (OPTIONAL)${RST}"
+    separator
 
-if ! command -v yay &> /dev/null; then
-    warn "yay not found."
-    read -p "  install yay? (y/n) " install_yay_choice
-    if [[ $install_yay_choice =~ ^[Yy]$ ]]; then
-        act "installing yay..."
-        sudo pacman -S --needed --noconfirm git base-devel >> "$LOG_FILE" 2>&1
-        git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin >> "$LOG_FILE" 2>&1
-        (cd /tmp/yay-bin && makepkg -si --noconfirm >> "$LOG_FILE" 2>&1)
-        rm -rf /tmp/yay-bin
+    read -p "  install optional AUR packages (${YAY_PKGS[*]})? [y/N] " aur_choice
+    if [[ $aur_choice =~ ^[Yy]$ ]]; then
+        if ! command -v yay &> /dev/null; then
+            warn "yay not found."
+            read -p "  install yay? (y/n) " install_yay_choice
+            if [[ $install_yay_choice =~ ^[Yy]$ ]]; then
+                act "installing yay..."
+                sudo pacman -S --needed --noconfirm git base-devel >> "$LOG_FILE" 2>&1
+                git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin >> "$LOG_FILE" 2>&1
+                (cd /tmp/yay-bin && makepkg -si --noconfirm >> "$LOG_FILE" 2>&1)
+                rm -rf /tmp/yay-bin
+            fi
+        fi
+
+        if command -v yay &> /dev/null; then
+            info "AUR packages..."
+            for pkg in "${YAY_PKGS[@]}"; do install_yay "$pkg"; done
+        fi
+    else
+        info "skipping AUR packages."
     fi
-fi
-
-if command -v yay &> /dev/null; then
-    info "AUR packages..."
-    for pkg in "${YAY_PKGS[@]}"; do install_yay "$pkg"; done
 fi
 
 echo ""
