@@ -10,14 +10,19 @@
   "modules-left": [
     "custom/granite",
     "hyprland/workspaces",
-    "hyprland/window"
-  ],
-  "modules-center": [
-    "clock",
     "mpris"
   ],
+  "modules-center": [
+    "idle_inhibitor",
+    "custom/nightlight",
+    "custom/dnd",
+    "clock",
+    "custom/powerprofile",
+    "custom/mic",
+    "custom/recorder"
+  ],
   "modules-right": [
-    "tray",
+    "group/tray",
     "pulseaudio",
     "network",
     "battery",
@@ -27,9 +32,9 @@
 
   "custom/granite": {
     "format": "◆",
-    "tooltip-format": "Granite Launcher / Theme",
+    "tooltip-format": "Granite Launcher / Keybinds",
     "on-click": "rofi -show drun -theme ~/.config/rofi/launcher.rasi",
-    "on-click-right": "~/.config/rofi/scripts/theme_menu.sh"
+    "on-click-right": "~/.config/rofi/scripts/granite_keys.sh"
   },
 
   "hyprland/workspaces": {
@@ -50,6 +55,56 @@
     "format": "{title}",
     "max-length": 36,
     "separate-outputs": true
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    },
+    "tooltip-format-activated": "Caffeine: ON",
+    "tooltip-format-deactivated": "Caffeine: OFF"
+  },
+
+  "custom/nightlight": {
+    "exec": "~/.config/granite/waybar/nightlight.sh",
+    "interval": 2,
+    "signal": 9,
+    "return-type": "json",
+    "on-click": "~/.config/granite/waybar/nightlight.sh toggle"
+  },
+
+  "custom/dnd": {
+    "exec": "~/.config/granite/waybar/dnd.sh",
+    "interval": 2,
+    "signal": 10,
+    "return-type": "json",
+    "on-click": "~/.config/granite/waybar/dnd.sh toggle"
+  },
+
+  "custom/powerprofile": {
+    "exec": "~/.config/granite/waybar/power_profile.sh",
+    "interval": 5,
+    "signal": 8,
+    "return-type": "json",
+    "on-click": "~/.config/granite/waybar/power_profile.sh toggle"
+  },
+
+  "custom/mic": {
+    "exec": "~/.config/granite/waybar/mic.sh",
+    "interval": 2,
+    "signal": 11,
+    "return-type": "json",
+    "on-click": "~/.config/granite/waybar/mic.sh toggle"
+  },
+
+  "custom/recorder": {
+    "exec": "~/.config/granite/waybar/recorder.sh",
+    "interval": 2,
+    "signal": 12,
+    "return-type": "json",
+    "on-click": "~/.config/granite/waybar/recorder.sh toggle"
   },
 
   "clock": {
@@ -82,13 +137,30 @@
     "on-click": "playerctl play-pause"
   },
 
+  "group/tray": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/tray-toggle",
+      "tray"
+    ]
+  },
+
+  "custom/tray-toggle": {
+    "format": "󰅁",
+    "tooltip": false
+  },
+
   "tray": {
     "icon-size": 16,
     "spacing": 8
   },
 
   "pulseaudio": {
-    "format": "{icon} {volume}%",
+    "format": "<span size='large'>{icon}</span> {volume}%",
     "format-muted": "󰝟 muted",
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"]
@@ -98,9 +170,9 @@
   },
 
   "network": {
-    "format-wifi": "󰤨 {essid}",
-    "format-ethernet": "󰈀 {ifname}",
-    "format-disconnected": "󰤭 offline",
+    "format-wifi": "<span size='large'>󰤨</span> {essid}",
+    "format-ethernet": "<span size='large'>󰈀</span> {ifname}",
+    "format-disconnected": "<span size='large'>󰤭</span> offline",
     "max-length": 16,
     "on-click": "~/.config/rofi/scripts/wifi_menu.sh"
   },
@@ -110,13 +182,13 @@
       "warning": 30,
       "critical": 15
     },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
+    "format": "<span size='large'>{icon}</span> {capacity}%",
+    "format-charging": "<span size='large'>󰂄</span> {capacity}%",
     "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
   },
 
   "custom/notification": {
-    "format": "󰂚",
+    "format": "<span size='large'>󰎟</span>",
     "tooltip": false,
     "on-click": "swaync-client -t -sw"
   },

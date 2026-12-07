@@ -29,15 +29,15 @@ warn()          { echo -e "${YLW}[ WARN ]${RST} $1"; }
 
 CORE_PKGS=(
     "hyprland" "hyprlock" "hypridle" "hyprpolkitagent" "xdg-desktop-portal-hyprland"
-    "waybar" "rofi-wayland" "swaync" "swayosd" "sddm" "networkmanager"
+    "waybar" "rofi-wayland" "swaync" "swayosd" "sddm" "hyprsunset" "wf-recorder" "power-profiles-daemon" "networkmanager"
 )
 TOOL_PKGS=(
     "kitty" "thunar" "fish" "cava" "fastfetch" "fcitx5" "bluetui"
-    "wl-clipboard" "cliphist" "wtype" "jq" "grim" "slurp" "hyprpicker" "libnotify"
+    "wl-clipboard" "cliphist" "wtype" "jq" "grim" "slurp" "hyprpicker" "hyprshot" "libnotify"
     "playerctl" "mpc" "mpd" "pavucontrol" "brightnessctl"
     "ttf-jetbrains-mono-nerd" "papirus-icon-theme" "breeze-gtk"
 )
-YAY_PKGS=("grimblast-git" "awww")
+YAY_PKGS=("awww")
 DOTFILES=("hypr" "waybar" "rofi" "cava" "fastfetch" "kitty" "swaync" "swayosd" "granite")
 
 install_pacman() {

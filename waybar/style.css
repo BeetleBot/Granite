@@ -64,6 +64,33 @@ window#waybar {
   padding: 0 8px;
 }
 
+#idle_inhibitor,
+#custom-nightlight,
+#custom-dnd,
+#custom-powerprofile,
+#custom-mic,
+#custom-recorder {
+  color: @fg1;
+  font-size: 15px;
+  padding: 0 8px;
+}
+
+#idle_inhibitor.activated,
+#custom-nightlight.active,
+#custom-dnd.active,
+#custom-powerprofile.active {
+  color: @fg0;
+}
+
+#custom-powerprofile.saver {
+  color: #8cb89b;
+}
+
+#custom-mic.muted,
+#custom-recorder.recording {
+  color: #c98c8c;
+}
+
 #clock {
   color: @fg0;
   font-weight: 600;
@@ -81,6 +108,7 @@ window#waybar {
 #battery,
 #custom-notification,
 #custom-power {
+  font-size: 12.5px;
   padding: 2px 8px;
   margin: 0 2px;
   border-radius: 10px;

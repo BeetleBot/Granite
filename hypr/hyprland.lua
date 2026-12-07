@@ -85,8 +85,8 @@ local accent_color = colors.accent_color
 
 hl.config({
     general = {
-        gaps_in = 15,
-        gaps_out = 20,
+        gaps_in = 4,
+        gaps_out = 6,
         border_size = 0,
         col = {
             active_border = active_border,
@@ -247,9 +247,9 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("sh -c 'pkill waybar; waybar & swaync
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/granite/toggle_power.sh")) -- [desc: Power Profile]
 
 -- Screenshots
-hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd("grimblast --notify copysave output")) -- [desc: Screenshot Screen]
-hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd("grimblast --notify copysave active")) -- [desc: Screenshot Window]
-hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd("grimblast --notify --freeze copysave area")) -- [desc: Screenshot Selection]
+hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd("hyprshot -m output")) -- [desc: Screenshot Screen]
+hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd("hyprshot -m window")) -- [desc: Screenshot Window]
+hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd("hyprshot -m region --freeze")) -- [desc: Screenshot Selection]
 
 -- Window management
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" })) -- [desc: Toggle Float]
