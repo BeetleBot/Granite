@@ -38,7 +38,7 @@ Granite uses the monitor’s preferred mode and the scrolling layout. To overrid
 | Cursor | `GRANITE_CURSOR` |
 | rclone mounts | `GRANITE_WORK_REMOTE`, `GRANITE_BACKUP_REMOTE`, `GRANITE_WORK_MOUNT`, `GRANITE_BACKUP_MOUNT` |
 
-Configure the rclone remotes before mounting. Music playback requires a running MPD instance. The microphone widget uses `wpctl` from WirePlumber. The UI menu stores preferences in `granite-local/ui.conf` under your configuration directory. Focus mode hides Waybar and makes windows square with zero gaps.
+Configure the rclone remotes before mounting. Music playback requires a running MPD instance. The microphone widget uses `wpctl` from WirePlumber. The Granite Menu stores preferences in `granite-local/ui.conf` under your configuration directory. Focus mode hides Waybar and makes windows square with zero gaps.
 
 ## Checks
 
@@ -51,3 +51,18 @@ Zen Browser is **not** symlinked by `install.sh` because each user's profile fol
 1. Open `about:config` in Zen and set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
 2. Copy `zen/userChrome.css` and `zen/userContent.css` into your Zen profile's `chrome/` folder (e.g. `~/.config/zen/<your-profile>/chrome/`).
 3. Restart Zen.
+
+## Desktop shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Super + Space | Application launcher |
+| Super + Tab | Search windows by workspace and title |
+| Super + D | System dashboard |
+| Super + N | Control center |
+| Super + H | Shortcut reference |
+| Super + Alt + 4 | Capture a region and annotate it in Satty |
+| Super + Shift + W | Choose a wallpaper or restore the bundled mountain image |
+| Super + Shift + X | Power menu |
+
+Hyprland applies the bundled wallpaper on first login. The picker remembers your last selection across sessions. Kitty starts Fish with the Granite prompt.

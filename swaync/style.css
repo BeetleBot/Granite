@@ -1,12 +1,12 @@
 @import "colors.css";
 
 * {
-  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 13px;
 }
 
 .control-center {
-  background: @bg_glass;
+  background: @bg_alpha;
   border: 1px solid @border;
   border-radius: 16px;
   color: @fg0;
@@ -18,11 +18,11 @@
 }
 
 .notification {
-  background: @bg_glass;
+  background: @bg_alpha;
   border: 1px solid @border;
   border-radius: 14px;
   color: @fg0;
-  padding: 10px 12px;
+  padding: 14px 16px;
 }
 
 .notification-default-action:hover,
@@ -75,7 +75,7 @@
 .widget-backlight scale trough {
   background: @bg2;
   border-radius: 999px;
-  min-height: 6px;
+  min-height: 4px;
 }
 
 .widget-volume scale highlight,
@@ -111,4 +111,19 @@
   border-radius: 12px;
   padding: 8px;
   margin-bottom: 8px;
+}
+
+.widget-buttons-grid button.active {
+  background: @fg0;
+  color: @bg0;
+}
+
+.widget-mpris .widget-mpris-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.widget-mpris .widget-mpris-subtitle,
+.notification .time {
+  color: @fg1;
 }

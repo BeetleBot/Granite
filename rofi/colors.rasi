@@ -2,7 +2,7 @@
     bg0:         #141518;
     bg1:         #1c1e22;
     bg2:         #25282e;
-    bg-glass:    rgba(28, 30, 34, 0.82);
+    bg-glass:    env(GRANITE_ROFI_BG, #1c1e22);
     border:      #343840;
     fg0:         #eceef2;
     fg1:         #a6abb8;

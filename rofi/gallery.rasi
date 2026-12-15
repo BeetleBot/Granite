@@ -1,0 +1,57 @@
+@import "menu.rasi"
+
+configuration { show-icons: true; }
+
+window {
+    width: 680px;
+    padding: 14px;
+    border-radius: 18px;
+    font: "Noto Sans 10";
+}
+
+mainbox { children: [ inputbar, box-gallery, box-actions ]; spacing: 12px; }
+inputbar {
+    children: [ prompt, entry, num-filtered-rows ];
+    border: 0;
+    padding: 4px 6px 6px;
+    spacing: 14px;
+    background-color: transparent;
+}
+prompt { font: "Noto Sans Bold 12"; }
+entry { placeholder: "Filter images…"; placeholder-color: @fg1; vertical-align: 0.5; }
+num-filtered-rows { text-color: @fg1; vertical-align: 0.5; }
+box-gallery { orientation: horizontal; children: [ box-preview, listview ]; spacing: 12px; }
+box-preview {
+    height: 198px;
+    children: [ icon-current-entry ];
+    width: 352px;
+    expand: false;
+    background-color: @bg0;
+    border-radius: 12px;
+}
+icon-current-entry {
+    size: 352px;
+    squared: false;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    expand: true;
+}
+listview { lines: 6; fixed-height: true; spacing: 3px; }
+element { children: [ element-text ]; padding: 8px 10px; border-radius: 8px; text-color: @fg1; }
+element selected { background-color: @accent-soft; text-color: @fg0; }
+element-text { vertical-align: 0.5; text-color: inherit; }
+box-actions { expand: false; orientation: horizontal; children: [ button-folder, button-default, textbox-space, button-apply ]; spacing: 8px; }
+button-folder, button-default, button-apply {
+    expand: false;
+    border-radius: 8px;
+    background-color: @bg2;
+    padding: 8px 12px;
+    font: "Noto Sans SemiBold 10";
+}
+button-folder { content: "Choose folder";
+    action: "kb-custom-1"; }
+button-default { content: "Restore default";
+    action: "kb-custom-2"; }
+textbox-space { expand: true; content: ""; }
+button-apply { content: "Apply";
+    action: "kb-accept-entry"; background-color: @fg0; text-color: @bg0; }

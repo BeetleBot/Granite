@@ -4,8 +4,12 @@ local dispatch = setmetatable({}, {
 })
 local general, decoration
 local htopRules = 0
+local rofiBlur
 hl = setmetatable({
     dsp = dispatch,
+    layer_rule = function(rule)
+        if rule.name == "rofi-blur" then rofiBlur = rule.blur end
+    end,
     config = function(config)
         general = config.general or general
         decoration = config.decoration or decoration
@@ -18,6 +22,7 @@ hl = setmetatable({
 dofile("hypr/hyprland.lua")
 assert(general.layout == "scrolling")
 assert(htopRules == 1)
+assert(rofiBlur == (arg[1] == "blur"))
 if arg[1] == "focus" then
     assert(decoration.rounding == 0 and general.gaps_in == 0 and general.gaps_out == 0)
 else

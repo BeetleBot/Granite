@@ -45,6 +45,7 @@ if settings then
     settings:close()
 end
 local blur = prefs.blur == "on" and prefs.focus ~= "on"
+hl.env("GRANITE_ROFI_BG", blur and "#1c1e22d1" or "#1c1e22")
 local shaders = { nightlight = true, grayscale = true, crt = true, filmgrain = true }
 local shader = shaders[prefs.shader] and (configHome .. "/hypr/shaders/" .. prefs.shader .. ".glsl") or ""
 
@@ -61,7 +62,7 @@ end
 hl.on("hyprland.start", function () 
     -- Services
     if prefs.waybar ~= "off" and prefs.focus ~= "on" then hl.exec_cmd("waybar") end
-    hl.exec_cmd("awww-daemon & disown")
+    hl.exec_cmd(configScript("granite/wallpaper.sh"))
     hl.exec_cmd("command -v vicinae >/dev/null && vicinae server")
     hl.exec_cmd("hypridle & disown")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -90,8 +91,8 @@ hl.env("XCURSOR_THEME", cursor)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", cursor)
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
-hl.env("QT_STYLE_OVERRIDE", "kvantum")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
+hl.env("QT_STYLE_OVERRIDE", "breeze")
 hl.env("QT_SCALE_FACTOR", "0.9")
 
 
@@ -126,6 +127,8 @@ hl.config({
     decoration = {
         rounding = prefs.focus == "on" and 0 or 12,
         rounding_power = 2.0,
+        dim_inactive = prefs.focus ~= "on",
+        dim_strength = 0.06,
         active_opacity = blur and 0.85 or 1.0,
         inactive_opacity = blur and 0.75 or 1.0,
         screen_shader = shader,
@@ -141,9 +144,9 @@ hl.config({
 
         shadow = {
             enabled = true,
-            range = 24,
+            range = 32,
             render_power = 3,
-            color = "rgba(00000066)",
+            color = "rgba(00000050)",
         },
     },
 
@@ -179,10 +182,10 @@ hl.config({
 })
 
 -- Animations
-hl.curve("fast", { type = "bezier", points = { {0, 1}, {0, 1} } })
+hl.curve("fast", { type = "bezier", points = { {0.18, 0.8}, {0.22, 1} } })
 hl.curve("defaultBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 
-hl.animation({ leaf = "windowsIn", enabled = prefs.animations ~= "off", speed = 7, bezier = "defaultBezier", style = "popin 80%" })
+hl.animation({ leaf = "windowsIn", enabled = prefs.animations ~= "off", speed = 4, bezier = "defaultBezier", style = "popin 94%" })
 hl.animation({ leaf = "windowsOut", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast", style = "popin 100%" })
 hl.animation({ leaf = "windowsMove", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
 hl.animation({ leaf = "fade", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
@@ -236,6 +239,9 @@ hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian")) -- [desc: Obsidian]
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("codium")) -- [desc: VS Code]
 
 -- Rofi
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(configScript("rofi/scripts/overview.sh"))) -- [desc: Window Overview]
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(configScript("rofi/scripts/dashboard.sh"))) -- [desc: System Dashboard]
+hl.bind(mainMod .. " + ALT + 4", hl.dsp.exec_cmd(configScript("granite/annotate.sh"))) -- [desc: Annotate Screenshot]
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu)) -- [desc: App Menu]
 hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd(configScript("rofi/scripts/clipboard.sh"))) -- [desc: Clipboard History]
 hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd(configScript("rofi/scripts/emoji.sh"))) -- [desc: Emoji Picker]
@@ -246,7 +252,7 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(configScript("rofi/scripts/pa
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(configScript("rofi/scripts/audio_switcher.sh"))) -- [desc: Audio Switcher]
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(configScript("rofi/scripts/granite_keys.sh"))) -- [desc: Cheat Sheet]
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(configScript("rofi/scripts/file_manager.sh"))) -- [desc: File Manager Menu]
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(configScript("rofi/scripts/ui_menu.sh"))) -- [desc: UI Menu]
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(configScript("rofi/scripts/ui_menu.sh"))) -- [desc: Granite Menu]
 
 -- Scripts
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(configScript("granite/drive.sh"))) -- [desc: Mount Drive]
@@ -392,7 +398,7 @@ for _, layer in ipairs(layers_to_blur) do
     hl.layer_rule({
         name = layer.name,
         match = { namespace = layer.match },
-        blur = true,
+        blur = blur,
         ignore_alpha = layer.alpha,
     })
 end

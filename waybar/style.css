@@ -1,7 +1,7 @@
 @import "colors.css";
 
 * {
-  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 13px;
   font-weight: 500;
   border: none;
@@ -19,7 +19,8 @@ window#waybar {
 .modules-right {
   background-color: @bg_alpha;
   border-radius: 14px;
-  padding: 4px 10px;
+  padding: 2px 8px;
+  border: 1px solid @border;
 }
 
 #custom-granite {
@@ -33,16 +34,27 @@ window#waybar {
 }
 
 #workspaces button {
-  color: @fg1;
-  padding: 2px 7px;
-  margin: 0 2px;
+  min-width: 22px;
+  margin: 5px 2px;
+  padding: 0;
   border-radius: 10px;
-  transition: all 0.2s ease;
+  background: transparent;
+  box-shadow: none;
+  color: @fg1;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+#workspaces button label {
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 150ms ease-out;
+}
+
+#workspaces button.active label {
+  text-shadow: -3px 0 0 @fg0, 3px 0 0 @fg0;
 }
 
 #workspaces button.empty {
   color: @fg2;
-  opacity: 0.55;
 }
 
 #workspaces button:hover {
@@ -51,7 +63,7 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background-color: @bg2;
+  background-color: @accent_soft;
   color: @fg0;
 }
 
@@ -83,7 +95,7 @@ window#waybar {
 }
 
 #custom-powerprofile.saver {
-  color: #8cb89b;
+  color: @fg1;
 }
 
 #custom-mic.muted,
@@ -98,7 +110,7 @@ window#waybar {
 }
 
 #mpris {
-  color: #a89ec9;
+  color: @fg1;
   padding: 0 8px;
 }
 
@@ -110,22 +122,23 @@ window#waybar {
 #custom-notification,
 #custom-power {
   font-size: 12.5px;
-  padding: 2px 8px;
+  padding: 2px 5px;
+  transition: background-color 180ms ease;
   margin: 0 2px;
   border-radius: 10px;
   color: @fg1;
 }
 
 #pulseaudio {
-  color: #c9b88c;
+  color: @fg1;
 }
 
 #network {
-  color: #8ca8c9;
+  color: @fg1;
 }
 
 #battery {
-  color: #8cb89b;
+  color: @fg1;
 }
 
 #custom-notification {
@@ -153,4 +166,24 @@ window#waybar {
 
 #battery.critical {
   color: #e06c75;
+}
+
+#custom-equalizer {
+  color: @fg1;
+  font-size: 10px;
+}
+
+#custom-nightlight.inactive,
+#custom-dnd.inactive,
+#custom-powerprofile.inactive,
+#custom-recorder.inactive {
+  opacity: 0.75;
+  transition: opacity 180ms ease;
+}
+
+.modules-center:hover #custom-nightlight,
+.modules-center:hover #custom-dnd,
+.modules-center:hover #custom-powerprofile,
+.modules-center:hover #custom-recorder {
+  opacity: 1;
 }

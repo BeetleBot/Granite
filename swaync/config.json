@@ -47,17 +47,25 @@
         },
         {
           "label": "󰖔",
-          "command": "\"${XDG_CONFIG_HOME:-$HOME/.config}/granite/waybar/nightlight.sh\" toggle"
+          "command": "\"${XDG_CONFIG_HOME:-$HOME/.config}/granite/waybar/nightlight.sh\" toggle",
+          "type": "toggle",
+          "update-command": "pgrep -x hyprsunset >/dev/null && echo true || echo false"
         },
         {
           "label": "󰄀",
-          "command": "hyprshot -m region --freeze"
+          "command": "\"${XDG_CONFIG_HOME:-$HOME/.config}/granite/annotate.sh\""
+        },
+        {
+          "label": "󰍬",
+          "type": "toggle",
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+          "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo true || echo false"
         }
       ]
     },
     "mpris": {
-      "image-size": 48,
-      "image-radius": 10
+      "image-size": 88,
+      "image-radius": 12
     }
   }
 }

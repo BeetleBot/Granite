@@ -17,12 +17,14 @@ fi
 
 selection=$(printf '%s\n' "Blur (${prefs[blur]})" "Waybar (${prefs[waybar]})" \
     "Animations (${prefs[animations]})" "Gaps (${prefs[gaps]})" \
-    "Screen shader (${prefs[shader]})" "Focus mode (${prefs[focus]})" |
-    "${menu[@]}" -p UI) || exit 0
+    "Screen shader (${prefs[shader]})" "Focus mode (${prefs[focus]})" \
+    "Restore Default Wallpaper" |
+    "${menu[@]}" -p "Granite Menu") || exit 0
 toggle() {
     if [[ ${prefs[$1]} == on ]]; then prefs[$1]=off; else prefs[$1]=on; fi
 }
 case "$selection" in
+    "Restore Default Wallpaper") exec "$config_home/granite/wallpaper.sh" default ;;
     Blur*) toggle blur ;;
     Waybar*) toggle waybar ;;
     Animations*) toggle animations ;;
