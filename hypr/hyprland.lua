@@ -30,7 +30,7 @@ hl.monitor({
 local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local terminal = os.getenv("GRANITE_TERMINAL") or "kitty"
 local fileManager = os.getenv("GRANITE_FILE_MANAGER") or "thunar"
-local browser = os.getenv("GRANITE_BROWSER") or "xdg-open about:blank"
+local browser = os.getenv("GRANITE_BROWSER") or "helium-browser"
 local cursor = os.getenv("GRANITE_CURSOR") or "Bibata-Modern-Ice"
 local menu = "rofi -show drun"
 local mainMod = "SUPER"
@@ -231,7 +231,7 @@ hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(configScript("rofi/scripts/wifi
 hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("kitty --class bluetui -e bluetui")) -- [desc: Bluetooth Manager]
 
 -- Applications
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser)) -- [desc: Default Web Browser]
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser)) -- [desc: Zen Browser]
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian")) -- [desc: Obsidian]
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("codium")) -- [desc: VS Code]
 
