@@ -11,7 +11,7 @@ while true; do
     options=$(echo "$options" | sed '/^$/d')
 
     # try standard or fallback theme
-    theme_file="$HOME/.config/rofi/menu.rasi"
+    theme_file="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/menu.rasi"
     [ ! -f "$theme_file" ] && theme_file="$(dirname "$(readlink -f "$0")")/../menu.rasi"
 
     chosen=$(echo -e -n "$options" | rofi -dmenu -i -p "$current_dir" -theme "$theme_file")

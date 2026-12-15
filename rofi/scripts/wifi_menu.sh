@@ -3,7 +3,7 @@
 # Custom Rofi WiFi menu using nmcli
 # Handles listing, connecting, and toggling WiFi
 
-dir="$HOME/.config/rofi"
+dir="${XDG_CONFIG_HOME:-$HOME/.config}/rofi"
 [ ! -d "$dir" ] && dir="$(dirname "$(readlink -f "$0")")/.."
 
 # Icons
@@ -76,7 +76,7 @@ list_networks() {
         [ -z "$ssid" ] && continue
         
         # Check if we've already added this SSID
-        if echo -e "$seen_ssids" | grep -qxF "$ssid"; then
+        if echo -e "$seen_ssids" | grep -qxF -- "$ssid"; then
             continue
         fi
         seen_ssids+="$ssid\n"
@@ -153,7 +153,7 @@ while true; do
             
             # Check if SSID is in saved connections
             is_saved=false
-            if nmcli -t -f NAME,TYPE connection show | grep 802-11-wireless | cut -d':' -f1 | grep -q "^$ssid$"; then
+            if nmcli -t -f NAME,TYPE connection show | grep 802-11-wireless | cut -d':' -f1 | grep -qxF -- "$ssid"; then
                 is_saved=true
             fi
 

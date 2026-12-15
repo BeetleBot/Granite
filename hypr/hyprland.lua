@@ -5,12 +5,15 @@
 ---- MONITORS ----
 ------------------
 
-hl.monitor({
-    output   = "HDMI-A-1",
-    mode     = "1920x1080@60.00",
-    position = "auto",
-    scale    = 1,
-})
+local monitor = os.getenv("GRANITE_MONITOR")
+if monitor and monitor ~= "" then
+    hl.monitor({
+        output = monitor,
+        mode = os.getenv("GRANITE_MONITOR_MODE") or "preferred",
+        position = os.getenv("GRANITE_MONITOR_POSITION") or "auto",
+        scale = tonumber(os.getenv("GRANITE_MONITOR_SCALE")) or 1,
+    })
+end
 
 hl.monitor({
     output   = "",
@@ -24,11 +27,31 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "kitty"
-local fileManager = "thunar"
-local browser     = "zen-browser"
-local menu        = "rofi -show drun"
-local mainMod     = "SUPER"
+local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+local terminal = os.getenv("GRANITE_TERMINAL") or "kitty"
+local fileManager = os.getenv("GRANITE_FILE_MANAGER") or "thunar"
+local browser = os.getenv("GRANITE_BROWSER") or "xdg-open about:blank"
+local cursor = os.getenv("GRANITE_CURSOR") or "Bibata-Modern-Ice"
+local menu = "rofi -show drun"
+local mainMod = "SUPER"
+
+local prefs = {}
+local settings = io.open(configHome .. "/granite-local/ui.conf", "r")
+if settings then
+    for line in settings:lines() do
+        local key, value = line:match("^(%w+)=(%w+)$")
+        if key then prefs[key] = value end
+    end
+    settings:close()
+end
+local blur = prefs.blur == "on" and prefs.focus ~= "on"
+local shaders = { nightlight = true, grayscale = true, crt = true, filmgrain = true }
+local shader = shaders[prefs.shader] and (configHome .. "/hypr/shaders/" .. prefs.shader .. ".glsl") or ""
+
+local function configScript(path)
+    local fullPath = configHome .. "/" .. path
+    return "'" .. fullPath:gsub("'", "'\\''") .. "'"
+end
 
 
 -------------------
@@ -37,9 +60,9 @@ local mainMod     = "SUPER"
 
 hl.on("hyprland.start", function () 
     -- Services
-    hl.exec_cmd("waybar")
+    if prefs.waybar ~= "off" and prefs.focus ~= "on" then hl.exec_cmd("waybar") end
     hl.exec_cmd("awww-daemon & disown")
-    hl.exec_cmd("vicinae server & disown")
+    hl.exec_cmd("command -v vicinae >/dev/null && vicinae server")
     hl.exec_cmd("hypridle & disown")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("fcitx5 -d --replace")
@@ -47,13 +70,13 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("systemctl --user start mpd-mpris")
     hl.exec_cmd("swayosd-server & disown")
+    hl.exec_cmd("swaync")
 
     -- Desktop environment
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
     -- Appearance
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
 end)
 
@@ -63,9 +86,9 @@ end)
 -------------------------------
 
 hl.env("XMODIFIERS", "@im=fcitx")
-hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("XCURSOR_THEME", cursor)
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_THEME", cursor)
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
@@ -76,17 +99,15 @@ hl.env("QT_SCALE_FACTOR", "0.9")
 ---- LOOK AND FEEL ----
 -----------------------
 
-local colors = dofile(os.getenv("HOME") .. "/.config/hypr/themes/colors.lua")
-local active_border = colors.active_border
-local inactive_border = colors.inactive_border
-local group_active = colors.group_active
-local group_inactive = colors.group_inactive
-local accent_color = colors.accent_color
+local active_border = "rgb(eceef2)"
+local inactive_border = "rgb(343840)"
+local group_active = active_border
+local group_inactive = inactive_border
 
 hl.config({
     general = {
-        gaps_in = 4,
-        gaps_out = 6,
+        gaps_in = prefs.focus == "on" and 0 or (prefs.gaps == "loose" and 15 or 4),
+        gaps_out = prefs.focus == "on" and 0 or (prefs.gaps == "loose" and 20 or 6),
         border_size = 0,
         col = {
             active_border = active_border,
@@ -102,26 +123,15 @@ hl.config({
         fullscreen_on_one_column = false,
     },
 
-    master = {
-        new_status = "slave",
-        new_on_top = false,
-        mfact = 0.60,
-        orientation = "left",
-    },
-
-    dwindle = {
-        preserve_split = true,
-    },
-
     decoration = {
-        rounding = 12,
+        rounding = prefs.focus == "on" and 0 or 12,
         rounding_power = 2.0,
-        active_opacity = 0.85,
-        inactive_opacity = 0.75,
-        screen_shader = "",
+        active_opacity = blur and 0.85 or 1.0,
+        inactive_opacity = blur and 0.75 or 1.0,
+        screen_shader = shader,
 
         blur = {
-            enabled = true,
+            enabled = blur,
             size = 8,
             passes = 2,
             new_optimizations = true,
@@ -172,15 +182,15 @@ hl.config({
 hl.curve("fast", { type = "bezier", points = { {0, 1}, {0, 1} } })
 hl.curve("defaultBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 7, bezier = "defaultBezier", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "fast", style = "popin 100%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "fast" })
-hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "fast" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 2, bezier = "fast" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "fast" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "defaultBezier", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "defaultBezier", style = "fade" })
-hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "fast", style = "fade" })
+hl.animation({ leaf = "windowsIn", enabled = prefs.animations ~= "off", speed = 7, bezier = "defaultBezier", style = "popin 80%" })
+hl.animation({ leaf = "windowsOut", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast", style = "popin 100%" })
+hl.animation({ leaf = "windowsMove", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
+hl.animation({ leaf = "fade", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
+hl.animation({ leaf = "fadeIn", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
+hl.animation({ leaf = "fadeOut", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast" })
+hl.animation({ leaf = "workspaces", enabled = prefs.animations ~= "off", speed = 4, bezier = "defaultBezier", style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = prefs.animations ~= "off", speed = 3, bezier = "defaultBezier", style = "fade" })
+hl.animation({ leaf = "layers", enabled = prefs.animations ~= "off", speed = 2, bezier = "fast", style = "fade" })
 
 
 ---------------
@@ -217,34 +227,34 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close()) -- [desc: Close Window]
 hl.bind(mainMod .. " + X", hl.dsp.exit()) -- [desc: Exit Hyprland]
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t")) -- [desc: Toggle Notification Center]
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager)) -- [desc: File Manager]
-hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("~/.config/rofi/scripts/wifi_menu.sh")) -- [desc: Network Manager]
+hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(configScript("rofi/scripts/wifi_menu.sh"))) -- [desc: Network Manager]
 hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("kitty --class bluetui -e bluetui")) -- [desc: Bluetooth Manager]
 
 -- Applications
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser)) -- [desc: Default Web browser (Set in myprograms.conf)]
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser)) -- [desc: Default Web Browser]
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian")) -- [desc: Obsidian]
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("codium")) -- [desc: VS Code]
 
 -- Rofi
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu)) -- [desc: App Menu]
-hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd("~/.config/rofi/scripts/clipboard.sh")) -- [desc: Clipboard History]
-hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd("~/.config/rofi/scripts/emoji.sh")) -- [desc: Emoji Picker]
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/rofi/scripts/layout_switcher.sh")) -- [desc: Layout Switcher]
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/rofi/scripts/wallpaper_menu.sh")) -- [desc: Wallpaper Menu]
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.config/rofi/scripts/music_menu.sh")) -- [desc: Music Menu]
-hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("~/.config/rofi/scripts/power_menu.sh")) -- [desc: Power Menu]
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/rofi/scripts/package_menu.sh")) -- [desc: Package Menu]
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.config/rofi/scripts/audio_switcher.sh")) -- [desc: Audio Switcher]
-hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/rofi/scripts/granite_keys.sh")) -- [desc: Cheat Sheet]
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/rofi/scripts/file_manager.sh")) -- [desc: File Manager Menu]
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("~/.config/rofi/scripts/ui_menu.sh")) -- [desc: UI Menu]
+hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd(configScript("rofi/scripts/clipboard.sh"))) -- [desc: Clipboard History]
+hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd(configScript("rofi/scripts/emoji.sh"))) -- [desc: Emoji Picker]
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(configScript("rofi/scripts/wallpaper_menu.sh"))) -- [desc: Wallpaper Menu]
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(configScript("rofi/scripts/music_menu.sh"))) -- [desc: Music Menu]
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd(configScript("rofi/scripts/power_menu.sh"))) -- [desc: Power Menu]
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(configScript("rofi/scripts/package_menu.sh"))) -- [desc: Package Menu]
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(configScript("rofi/scripts/audio_switcher.sh"))) -- [desc: Audio Switcher]
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(configScript("rofi/scripts/granite_keys.sh"))) -- [desc: Cheat Sheet]
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(configScript("rofi/scripts/file_manager.sh"))) -- [desc: File Manager Menu]
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(configScript("rofi/scripts/ui_menu.sh"))) -- [desc: UI Menu]
 
 -- Scripts
-hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("~/.config/granite/drive.sh")) -- [desc: Mount Drive]
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/granite/backupdrive.sh")) -- [desc: Backup Drive]
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("sh -c 'pkill waybar; waybar & swaync-client -rs'")) -- [desc: Refresh UI]
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(configScript("granite/drive.sh"))) -- [desc: Mount Drive]
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(configScript("granite/backupdrive.sh"))) -- [desc: Backup Drive]
+local refreshUI = 'pkill -u "$(id -u)" -x -USR2 waybar; swaync-client -rs'
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(refreshUI)) -- [desc: Refresh UI]
 
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/granite/toggle_power.sh")) -- [desc: Power Profile]
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(configScript("granite/toggle_power.sh"))) -- [desc: Power Profile]
 
 -- Screenshots
 hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd("hyprshot -m output")) -- [desc: Screenshot Screen]
@@ -370,8 +380,7 @@ local layers_to_blur = {
 
 }
 
-for _, layer in ipairs(layers_to_blur) do
-    hl.window_rule({
+hl.window_rule({
     name = "htop-float",
     match = { class = "^(htop-float)$" },
     float = true,
@@ -379,7 +388,8 @@ for _, layer in ipairs(layers_to_blur) do
     move = "100%-836 56",
 })
 
-hl.layer_rule({
+for _, layer in ipairs(layers_to_blur) do
+    hl.layer_rule({
         name = layer.name,
         match = { namespace = layer.match },
         blur = true,

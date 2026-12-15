@@ -6,7 +6,7 @@
 NOTIFY_TITLE="Music Menu"
 THEME_OVERRIDE="configuration { show-icons: false; } window { width: 680px; } inputbar { children: [ entry ]; } entry { placeholder: \"Search music...\"; } listview { lines: 10; }"
 
-if ! mpc status > /dev/null 2>&1; then
+if ! command -v mpc >/dev/null || ! mpc status > /dev/null 2>&1; then
     notify-send "$NOTIFY_TITLE" "Error: can't connect to mpd"
     exit 1
 fi
@@ -15,14 +15,17 @@ mpc update > /dev/null 2>&1 &
 
 # find where music lives
 MUSIC_DIR="${XDG_MUSIC_DIR:-$HOME/Music}"
-if [ -f "$HOME/.config/mpd/mpd.conf" ]; then
-    conf_dir=$(grep -m 1 '^[[:space:]]*music_directory' "$HOME/.config/mpd/mpd.conf" | cut -d '"' -f 2)
-    [ -z "$conf_dir" ] && conf_dir=$(grep -m 1 '^[[:space:]]*music_directory' "$HOME/.config/mpd/mpd.conf" | awk '{print $2}' | tr -d "\"'")
+if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/mpd/mpd.conf" ]; then
+    conf_dir=$(grep -m 1 '^[[:space:]]*music_directory' "${XDG_CONFIG_HOME:-$HOME/.config}/mpd/mpd.conf" | cut -d '"' -f 2)
+    [ -z "$conf_dir" ] && conf_dir=$(grep -m 1 '^[[:space:]]*music_directory' "${XDG_CONFIG_HOME:-$HOME/.config}/mpd/mpd.conf" | awk '{print $2}' | tr -d "\"'")
     [ -n "$conf_dir" ] && MUSIC_DIR="${conf_dir/#\~/$HOME}"
 fi
 
-MAP_FILE="/tmp/rofi_music_map"
-CURRENT_DIR_FILE="/tmp/rofi_music_dir"
+runtime_dir="${XDG_RUNTIME_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}}/granite"
+mkdir -p -- "$runtime_dir" || exit 1
+MAP_FILE=$(mktemp "$runtime_dir/music-map.XXXXXXXX") || exit 1
+trap 'rm -f -- "$MAP_FILE"' EXIT
+CURRENT_DIR_FILE="$runtime_dir/music-dir"
 
 [ -f "$CURRENT_DIR_FILE" ] && CURRENT_DIR=$(cat "$CURRENT_DIR_FILE") || CURRENT_DIR=""
 
@@ -90,9 +93,9 @@ CHOSEN=$(echo -e -n "$DISPLAY_LIST" | rofi -dmenu -i \
 EXIT_CODE=$?
 
 case "$EXIT_CODE" in
-    10) mpc toggle > /dev/null; exec "$0" ;;
-    11) mpc next > /dev/null; exec "$0" ;;
-    12) mpc prev > /dev/null; exec "$0" ;;
+    10) mpc toggle > /dev/null; rm -f -- "$MAP_FILE"; exec "$0" ;;
+    11) mpc next > /dev/null; rm -f -- "$MAP_FILE"; exec "$0" ;;
+    12) mpc prev > /dev/null; rm -f -- "$MAP_FILE"; exec "$0" ;;
     0) 
         [ -z "$CHOSEN" ] && { echo "" > "$CURRENT_DIR_FILE"; exit 0; }
 
@@ -112,7 +115,7 @@ case "$EXIT_CODE" in
             CURRENT_DIR=$(dirname "$CURRENT_DIR")
             [ "$CURRENT_DIR" = "." ] && CURRENT_DIR=""
             echo "$CURRENT_DIR" > "$CURRENT_DIR_FILE"
-            exec "$0"
+            rm -f -- "$MAP_FILE"; exec "$0"
         fi
 
         # enter folder
@@ -120,7 +123,7 @@ case "$EXIT_CODE" in
             clean_name="${CHOSEN:3}"
             [ -z "$CURRENT_DIR" ] && CURRENT_DIR="$clean_name" || CURRENT_DIR="$CURRENT_DIR/$clean_name"
             echo "$CURRENT_DIR" > "$CURRENT_DIR_FILE"
-            exec "$0"
+            rm -f -- "$MAP_FILE"; exec "$0"
         fi
 
         # play file

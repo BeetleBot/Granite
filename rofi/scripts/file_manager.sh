@@ -3,10 +3,10 @@
 # simple rofi file browser
 # opens files with xdg-open and navigates directories
 
-theme_file="$HOME/.config/rofi/menu.rasi"
+theme_file="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/menu.rasi"
 [ ! -f "$theme_file" ] && theme_file="$(dirname "$(readlink -f "$0")")/../menu.rasi"
 
-rofi_cmd="rofi -dmenu -theme $theme_file"
+rofi_cmd=(rofi -dmenu -no-custom -theme "$theme_file")
 current_dir="$HOME"
 
 while true; do
@@ -31,7 +31,7 @@ while true; do
         fi
     done <<< "$raw_list"
 
-    selection=$(printf "$entries" | $rofi_cmd -p "$(basename "$current_dir")")
+    selection=$(printf "%b" "$entries" | "${rofi_cmd[@]}" -p "$(basename "$current_dir")")
     [ -z "$selection" ] && exit
 
     if [ "$selection" = "../" ]; then

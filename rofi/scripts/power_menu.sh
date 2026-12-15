@@ -3,17 +3,17 @@
 # simple rofi power menu
 # handles basic system control and a poweroff timer
 
-dir="$HOME/.config/rofi"
+dir="${XDG_CONFIG_HOME:-$HOME/.config}/rofi"
 [ ! -d "$dir" ] && dir="$(dirname "$(readlink -f "$0")")/.."
-rofi_cmd="rofi -dmenu -i -p Power -theme $dir/menu.rasi"
+rofi_cmd=(rofi -dmenu -no-custom -i -p Power -theme "$dir/menu.rasi")
 
 actions="󰐥 Poweroff\n󰜉 Reboot\n󰤄 Suspend\n󰈆 Logout\n󱎫 Poweroff Timer"
 
 show_timer_menu() {
-    printf "󱎫  5 mins\n󱎫  10 mins\n󱎫  15 mins\n󱎫  30 mins\n󱎫  45 mins\n󱎫  1 hr" | $rofi_cmd
+    printf "󱎫  5 mins\n󱎫  10 mins\n󱎫  15 mins\n󱎫  30 mins\n󱎫  45 mins\n󱎫  1 hr" | "${rofi_cmd[@]}"
 }
 
-selection=$(printf "$actions" | $rofi_cmd)
+selection=$(printf "%b" "$actions" | "${rofi_cmd[@]}")
 
 case "$selection" in
     *Poweroff) systemctl poweroff ;;

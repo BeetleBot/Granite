@@ -19,7 +19,7 @@ if [ -z "$CLIP_LIST" ]; then
     exit
 fi
 
-CHOSEN=$(echo -e "$DEL_OPT\n$CLIP_LIST" | rofi -dmenu -i -p "Clipboard" -theme ~/.config/rofi/menu.rasi -theme-str "$THEME_OVERRIDE")
+CHOSEN=$(echo -e "$DEL_OPT\n$CLIP_LIST" | rofi -dmenu -i -p "Clipboard" -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/menu.rasi" -theme-str "$THEME_OVERRIDE")
 
 # handle selection
 if [ -z "$CHOSEN" ]; then

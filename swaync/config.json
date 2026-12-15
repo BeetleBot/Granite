@@ -39,7 +39,7 @@
       "actions": [
         {
           "label": "󰤨",
-          "command": "~/.config/rofi/scripts/wifi_menu.sh"
+          "command": "\"${XDG_CONFIG_HOME:-$HOME/.config}/rofi/scripts/wifi_menu.sh\""
         },
         {
           "label": "󰂯",
@@ -47,7 +47,7 @@
         },
         {
           "label": "󰖔",
-          "command": "~/.config/granite/waybar/nightlight.sh toggle"
+          "command": "\"${XDG_CONFIG_HOME:-$HOME/.config}/granite/waybar/nightlight.sh\" toggle"
         },
         {
           "label": "󰄀",

@@ -7,7 +7,7 @@
 @define-color fg0 #eceef2;
 @define-color fg1 #a6abb8;
 @define-color fg2 #6e7482;
-@define-color accent #b894f6;
-@define-color accent_alt #9d74e8;
+@define-color accent #eceef2;
+@define-color accent_alt #a6abb8;
 @define-color accent_fg #141518;
-@define-color accent_soft rgba(184, 148, 246, 0.16);
+@define-color accent_soft rgba(236, 238, 242, 0.12);

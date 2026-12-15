@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-
-grep -E '^bind' ~/.config/hypr/keybinds.conf 2>/dev/null || grep -E '^bind' /home/nkr/Projects/Granite/hypr/keybinds.conf \
-  | sed 's/^bind[a-z]* = //' \
-  | rofi -dmenu -i -p "Keybinds" -theme ~/.config/rofi/menu.rasi >/dev/null
+config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
+sed -nE 's/^hl\.bind\(mainMod \.\. "([^"]+)",.*-- \[desc: (.*)\]/SUPER\1    \2/p'   "$config_home/hypr/hyprland.lua" |
+  rofi -dmenu -i -p Keybinds -theme "$config_home/rofi/menu.rasi" >/dev/null

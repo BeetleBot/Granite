@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 if [[ "${1:-}" == "toggle" ]]; then
-  "$HOME/.config/granite/toggle_power.sh" >/dev/null 2>&1 || true
+  "$(dirname -- "${BASH_SOURCE[0]}")/../toggle_power.sh" >/dev/null 2>&1 || true
   pkill -RTMIN+8 waybar >/dev/null 2>&1 || true
   exit 0
 fi

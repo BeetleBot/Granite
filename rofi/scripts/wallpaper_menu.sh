@@ -3,7 +3,13 @@
 # wallpaper gallery for rofi
 # uses awww-daemon to set wallpapers with transitions
 
-CONFIG_FILE="$HOME/.config/rofi/wallpaper_dir"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/granite"
+mkdir -p -- "$state_dir" || exit 1
+CONFIG_FILE="$state_dir/wallpaper_dir"
+legacy_file="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/wallpaper_dir"
+if [[ ! -f $CONFIG_FILE && -f $legacy_file ]]; then
+    cp -- "$legacy_file" "$CONFIG_FILE" || exit 1
+fi
 NOTIFY_TITLE="Wallpaper"
 
 if ! pgrep -x "awww-daemon" > /dev/null; then
@@ -34,7 +40,8 @@ THEME_GALLERY="
 
 pick_dir() {
     local script_dir=$(dirname "$(readlink -f "$0")")
-    local result=$("$script_dir/dir_picker.sh" "$HOME")
+    local result
+    result=$("$script_dir/dir_picker.sh" "$HOME")
     if [ $? -eq 0 ]; then
         echo "$result"
     else
@@ -50,7 +57,7 @@ fi
 
 WALL_DIR=$(cat "$CONFIG_FILE")
 
-config_dir="$HOME/.config/rofi"
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/rofi"
 [ ! -d "$config_dir" ] && config_dir="$(dirname "$(readlink -f "$0")")/.."
 
 # build the list and show rofi

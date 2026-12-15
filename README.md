@@ -1,6 +1,6 @@
 # Granite
 
-A clean, monochrome **Dark Granite** Hyprland setup with borderless window shadows, subtle blur, a floating-island top Waybar with muted module colors, and soft pastel terminal theming.
+A static, monochrome **Dark Granite** Hyprland setup with borderless window shadows, optional blur, a floating-island top Waybar with muted module colors, and soft pastel terminal colors.
 
 ## Components
 
@@ -15,13 +15,34 @@ A clean, monochrome **Dark Granite** Hyprland setup with borderless window shado
 - **Zen Browser** (`zen/`) — Greyscaled Dark Granite `userChrome.css` and `userContent.css`
 - **SDDM** (`sddm/`) — `GraniteSDDM` Qt6 theme with round initial avatars, session picker, and power options
 
+Granite uses fixed dark colors in each application’s configuration. There is no palette switcher or theme generation. SDDM retains its separate GraniteSDDM theme.
+
 ## Installation
 
 ```bash
 ./install.sh
 ```
 
-Installs required packages (via `pacman` and `yay`/`paru` if available), symlinks all Granite config directories into `~/.config/`, sets Thunar as the default file manager, and applies Dark Granite `gsettings`.
+On Arch, the installer runs a full package upgrade and prompts for copy or symlink deployment under `XDG_CONFIG_HOME` (default `~/.config`). Pass `--copy` or `--symlink` to choose directly. Use `--configs-only` when dependencies are already installed or managed by another distribution, and `--sddm` to install and activate GraniteSDDM. `--check` runs preflight checks.
+
+Run `./uninstall.sh` from this checkout to remove a recorded installation and restore its previous app configs and SDDM files. System packages and independent UI preferences are retained. For older installations, use the existing backups under `~/ConfigBackups` to restore your previous settings.
+
+## Local settings
+
+Granite uses the monitor’s preferred mode and the scrolling layout. To override hardware or applications, set these environment variables before Hyprland starts.
+
+| Setting | Variables |
+| --- | --- |
+| Monitor override | `GRANITE_MONITOR`, `GRANITE_MONITOR_MODE`, `GRANITE_MONITOR_POSITION`, `GRANITE_MONITOR_SCALE` |
+| Applications | `GRANITE_TERMINAL`, `GRANITE_FILE_MANAGER`, `GRANITE_BROWSER` |
+| Cursor | `GRANITE_CURSOR` |
+| rclone mounts | `GRANITE_WORK_REMOTE`, `GRANITE_BACKUP_REMOTE`, `GRANITE_WORK_MOUNT`, `GRANITE_BACKUP_MOUNT` |
+
+Configure the rclone remotes before mounting. Music playback requires a running MPD instance. The microphone widget uses `wpctl` from WirePlumber. The UI menu stores preferences in `granite-local/ui.conf` under your configuration directory. Focus mode hides Waybar and makes windows square with zero gaps.
+
+## Checks
+
+Run `bash tests/check.sh` with ShellCheck, Lua, and Python installed. The installer tests use isolated temporary directories and skip package and SDDM changes.
 
 ## Zen Browser (Manual Setup)
 

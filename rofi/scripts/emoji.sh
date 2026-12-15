@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-
-rofimoji \
-  --action type \
-  --skin-tone ask \
-  --max-recent 0 \
-  --prompt "Emoji" \
-  --selector-args="-theme ~/.config/rofi/menu.rasi \
-  -theme-str 'element-icon { enabled: false; } element { spacing: 0px; }'"
-
+if ! command -v rofimoji >/dev/null; then
+    notify-send "Emoji Picker" "Install rofimoji to use the emoji picker."
+    exit 1
+fi
+exec rofimoji --action type --skin-tone ask --max-recent 0 --prompt Emoji

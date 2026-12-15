@@ -3,8 +3,11 @@
 # audio switcher for rofi
 # handles device switching and moving streams
 
-rofi_cmd="rofi -dmenu -theme ~/.config/rofi/menu.rasi"
-current_sink=$(pactl get-default-sink)
+rofi_cmd=(rofi -dmenu -no-custom -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/menu.rasi")
+if ! current_sink=$(pactl get-default-sink); then
+    notify-send "Audio Output" "No PulseAudio-compatible server is available."
+    exit 1
+fi
 
 # get sinks with names and descriptions
 menu=$(pactl list sinks | awk '
@@ -25,11 +28,11 @@ while IFS="|" read -r name desc; do
     fi
 done <<< "$menu"
 
-chosen=$(printf "$options" | $rofi_cmd -p "Audio Output")
+chosen=$(printf "%b" "$options" | "${rofi_cmd[@]}" -format i -p "Audio Output") || exit 0
 
-# get the sink name back from the description
-clean_choice=$(echo "$chosen" | sed 's/^..//')
-sink=$(echo "$menu" | grep "$clean_choice" | cut -d"|" -f1)
+[[ $chosen =~ ^[0-9]+$ ]] || exit 0
+mapfile -t sinks <<< "$menu"
+sink=${sinks[$chosen]%%|*}
 
 if [ -n "$sink" ]; then
     pactl set-default-sink "$sink"
