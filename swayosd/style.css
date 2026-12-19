@@ -1,7 +1,9 @@
+@import "colors.css";
+
 window#osd {
   border-radius: 14px;
-  border: 1px solid #343840;
-  background: rgba(28, 30, 34, 0.94);
+  border: 1px solid @border;
+  background: @bg_alpha;
 }
 
 window#osd #container {
@@ -10,7 +12,7 @@ window#osd #container {
 
 window#osd image,
 window#osd label {
-  color: #eceef2;
+  color: @fg0;
 }
 
 window#osd progressbar {
@@ -22,7 +24,7 @@ window#osd progressbar {
 window#osd trough {
   min-height: 4px;
   border-radius: 999px;
-  background: #25282e;
+  background: @bg2;
 }
 
 window#osd progress {

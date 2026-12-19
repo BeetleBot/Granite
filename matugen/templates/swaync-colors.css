@@ -1,0 +1,13 @@
+@define-color bg0 {{colors.surface_container_lowest.default.hex}};
+@define-color bg1 {{colors.surface_container.default.hex}};
+@define-color bg2 {{colors.surface_container_high.default.hex}};
+@define-color bg_glass {{colors.surface_container.default.rgba | set_alpha: 0.62}};
+@define-color border {{colors.outline_variant.default.hex}};
+@define-color fg0 {{colors.on_surface.default.hex}};
+@define-color fg1 {{colors.on_surface_variant.default.hex}};
+@define-color fg2 {{colors.outline.default.hex}};
+@define-color accent {{colors.primary.default.hex}};
+@define-color accent_alt {{colors.secondary.default.hex}};
+@define-color accent_fg {{colors.on_primary.default.hex}};
+@define-color accent_soft {{colors.primary.default.rgba | set_alpha: 0.12}};
+@define-color bg_alpha {{colors.surface_container.default.rgba | set_alpha: 0.96}};

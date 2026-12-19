@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "Matugen",
+  "colors": {
+    "interface": "{{colors.surface_container.default.hex}}",
+    "paper": "{{colors.surface.default.hex}}",
+    "accent": "{{colors.primary.default.hex}}"
+  }
+}

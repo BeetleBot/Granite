@@ -19,6 +19,9 @@ if ! awww query >/dev/null 2>&1; then
     done
 fi
 awww img "$image" --transition-type fade --transition-duration 0.6 --transition-fps 60
+if command -v matugen >/dev/null 2>&1; then
+    matugen image "$image" -m dark -t scheme-expressive --fallback-color "#6e7482" --source-color-index 0 >/dev/null 2>&1 || true
+fi
 mkdir -p -- "$HOME/.cache/granite"
 ln -sfnT -- "$image" "$HOME/.cache/granite/current-wallpaper"
 if [[ $image == "$default" ]]; then

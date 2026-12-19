@@ -7,11 +7,7 @@ sensitivity = 100
 method = ncurses
 
 [color]
-gradient = 1
-gradient_count = 3
-gradient_color_1 = '#6e7482'
-gradient_color_2 = '#a6abb8'
-gradient_color_3 = '#eceef2'
+theme = 'matugen'
 
 [smoothing]
 monstercat = 1

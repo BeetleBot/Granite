@@ -101,4 +101,8 @@ if "$sddm"; then
     done
 fi
 
+if [[ -n ${WAYLAND_DISPLAY:-} ]] && command -v awww >/dev/null 2>&1; then
+    "$config_home/granite/wallpaper.sh" default || true
+fi
+
 printf 'Granite installed in %s. Backups are in %s/backup.\n' "$config_home" "$transaction"

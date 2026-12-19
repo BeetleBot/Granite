@@ -3,7 +3,7 @@
 config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
 transaction="$config_home/.granite-install"
 sddm_backup=/etc/sddm.conf.d/.granite-backup
-config_names=(hypr waybar rofi cava fastfetch kitty swaync swayosd granite gtk-3.0 gtk-4.0)
+config_names=(hypr waybar rofi cava fastfetch kitty swaync swayosd granite matugen gtk-3.0 gtk-4.0)
 
 exists() { [[ -e $1 || -L $1 ]]; }
 

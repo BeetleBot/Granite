@@ -30,7 +30,7 @@ hl.monitor({
 local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local terminal = os.getenv("GRANITE_TERMINAL") or "kitty"
 local fileManager = os.getenv("GRANITE_FILE_MANAGER") or "thunar"
-local browser = os.getenv("GRANITE_BROWSER") or "helium-browser"
+local browser = os.getenv("GRANITE_BROWSER") or "zen-browser"
 local cursor = os.getenv("GRANITE_CURSOR") or "Bibata-Modern-Ice"
 local menu = "rofi -show drun"
 local mainMod = "SUPER"
@@ -44,8 +44,10 @@ if settings then
     end
     settings:close()
 end
+local ok, matugen_colors = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/colors.lua")
+local rofi_bg = (ok and matugen_colors.rofi_bg) or "#1c1e22"
 local blur = prefs.blur == "on" and prefs.focus ~= "on"
-hl.env("GRANITE_ROFI_BG", blur and "#1c1e22d1" or "#1c1e22")
+hl.env("GRANITE_ROFI_BG", blur and (rofi_bg .. "d1") or rofi_bg)
 local shaders = { nightlight = true, grayscale = true, crt = true, filmgrain = true }
 local shader = shaders[prefs.shader] and (configHome .. "/hypr/shaders/" .. prefs.shader .. ".glsl") or ""
 
@@ -62,7 +64,7 @@ end
 hl.on("hyprland.start", function () 
     -- Services
     if prefs.waybar ~= "off" and prefs.focus ~= "on" then hl.exec_cmd("waybar") end
-    hl.exec_cmd(configScript("granite/wallpaper.sh"))
+    hl.exec_cmd("awww-daemon & disown")
     hl.exec_cmd("command -v vicinae >/dev/null && vicinae server")
     hl.exec_cmd("hypridle & disown")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -100,8 +102,9 @@ hl.env("QT_SCALE_FACTOR", "0.9")
 ---- LOOK AND FEEL ----
 -----------------------
 
-local active_border = "rgb(eceef2)"
-local inactive_border = "rgb(343840)"
+local ok, matugen_colors = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/colors.lua")
+local active_border = (ok and matugen_colors.active_border) or "rgb(eceef2)"
+local inactive_border = (ok and matugen_colors.inactive_border) or "rgb(343840)"
 local group_active = active_border
 local group_inactive = inactive_border
 
@@ -109,7 +112,7 @@ hl.config({
     general = {
         gaps_in = prefs.focus == "on" and 0 or (prefs.gaps == "loose" and 15 or 4),
         gaps_out = prefs.focus == "on" and 0 or (prefs.gaps == "loose" and 20 or 6),
-        border_size = 0,
+        border_size = 1,
         col = {
             active_border = active_border,
             inactive_border = inactive_border,
