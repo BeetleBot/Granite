@@ -78,7 +78,10 @@ else
     FULL_PATH="$WALL_DIR/$CHOSEN"
     notify-send "$NOTIFY_TITLE" "Setting wallpaper..."
     awww img "$FULL_PATH" --transition-type grow --transition-step 90 --transition-fps 60
+    mkdir -p -- "$HOME/.cache/granite"
+    ln -sfnT -- "$FULL_PATH" "$HOME/.cache/granite/current-wallpaper"
     if command -v matugen >/dev/null 2>&1; then
-        matugen image "$FULL_PATH" -m dark -t scheme-expressive --fallback-color "#6e7482" --source-color-index 0 >/dev/null 2>&1 || true
+        scheme=$(sed -n 's/^matugen_scheme=//p' "${XDG_CONFIG_HOME:-$HOME/.config}/granite-local/ui.conf" 2>/dev/null | tail -n 1)
+        matugen image "$FULL_PATH" -m dark -t "${scheme:-scheme-fidelity}" --fallback-color "#6e7482" --source-color-index 0 >/dev/null 2>&1 || true
     fi
 fi

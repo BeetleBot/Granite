@@ -45,7 +45,7 @@ if "$packages"; then
     package_list=(hyprland hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland
         waybar rofi swaync swayosd hyprsunset wf-recorder power-profiles-daemon networkmanager
         kitty thunar fish cava fastfetch fcitx5 bluetui wl-clipboard cliphist wtype jq grim slurp
-        hyprpicker hyprshot awww libnotify playerctl mpc mpd pavucontrol brightnessctl
+        hyprpicker hyprshot awww libnotify playerctl mpc mpd pavucontrol brightnessctl matugen
         ttf-jetbrains-mono-nerd papirus-icon-theme breeze-gtk htop rclone rofimoji inter-font satty breeze)
     if "$sddm"; then package_list+=(sddm); fi
     sudo pacman -Syu --needed -- "${package_list[@]}"
